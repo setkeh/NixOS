@@ -6,6 +6,7 @@
     ../../common/gpg.nix
     ../../common/cleanup.nix
     ../../common/pki
+    ../../common/rebuild.nix
     ../../common/firewall.nix
     ./pipewire
     ./printing-client.nix
@@ -137,6 +138,9 @@
       };
     };
   };
+
+  /* nixos-switch (common/rebuild.nix): the flake attribute differs from the hostname. */
+  setkeh.rebuild.flakeHost = "workstation";
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 

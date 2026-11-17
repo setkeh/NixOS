@@ -14,10 +14,14 @@
     #../../common/gpg.nix
     ../../common/cleanup.nix
     ../../common/pki
+    ../../common/rebuild.nix
 
     /* Windows GPG Fuckery */
     ./gpg-forward.nix
   ];
+
+  # nixos-switch (common/rebuild.nix): the flake attribute differs from the hostname.
+  setkeh.rebuild.flakeHost = "wsl";
 
   # Set your time zone.
   time.timeZone = "Australia/Sydney";

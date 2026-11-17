@@ -11,6 +11,7 @@
     ../../common/gpg.nix
     ../../common/cleanup.nix
     ../../common/pki
+    ../../common/rebuild.nix
     ../../common/firewall.nix
   ];
 
