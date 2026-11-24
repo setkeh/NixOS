@@ -123,6 +123,10 @@
 
   setkeh.backup.enable = true;
 
+  # The Foundry NFS share is mounted at /mnt/foundry (hosts/workstation/hardware-configuration.nix);
+  # keep the old path working. Following the link mounts the share as before.
+  home.file."Foundry".source = config.lib.file.mkOutOfStoreSymlink "/mnt/foundry";
+
   # Basic user info
   home.stateVersion = "26.05";
 }

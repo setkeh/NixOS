@@ -46,8 +46,11 @@
 
     /* Foundry share on the NAS, over the bond-stor storage network. Mounted on first
        access so a NAS outage can't hold up boot. Read/write is decided on the server:
-       ownership lives on the dataset, and the client sends setkeh's uid (1000). */
-    "/home/setkeh/Foundry" = {
+       ownership lives on the dataset, and the client sends setkeh's uid (1000).
+       Mounted outside $HOME, with ~/Foundry a symlink to it (home/workstation): anything
+       that stats every entry in ~ (starship's prompt scan, file managers) would otherwise
+       trigger the automount and block on the NAS while the storage links are down. */
+    "/mnt/foundry" = {
       device = "172.0.0.1:/mnt/MainPool/Foundry";
       fsType = "nfs";
       options = [ "rw" "nfsvers=4.2" "nconnect=8" "noatime" "_netdev" "noauto" "x-systemd.automount" ];

@@ -31,6 +31,10 @@
     hostname.style = "bold green"; # don't like the default
     memory_usage.disabled = true; # because it includes cached memory it's reported as full a lot
     username.style_user = "bold blue"; # don't like the default
+    # The prompt scans every entry in the current directory to pick language modules, and
+    # following symlinks there stats their targets outside scan_timeout. A symlink to a
+    # network mount (~/Foundry) then blocks the prompt until the NAS answers.
+    follow_symlinks = false;
   };
   # }}}
 
