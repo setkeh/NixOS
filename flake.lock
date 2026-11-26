@@ -454,11 +454,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1793104415,
-        "narHash": "sha256-FUlDZgHlXiDXdEkxHUFx/2fz5Lh9j0FwWECyJZktWBg=",
+        "lastModified": 1795670303,
+        "narHash": "sha256-Jl0aoFrxniaS6Nc1oK1Z4W9p7xTsnYtdzlFTHRKvgkk=",
         "owner": "setkeh",
         "repo": "nixpkgs-channel",
-        "rev": "2c1a0ef02414e92b547619c4b4dad3c8e08fb39a",
+        "rev": "807ab32494bf1fa5b845f5d9b77af685c21fd690",
         "type": "github"
       },
       "original": {

@@ -1,6 +1,6 @@
 # Wine for EVE Online / EVE Frontier and other Windows launchers.
 #
-# - wineWowPackages.waylandFull: Wine 11 with the Wayland driver and 32+64-bit.
+# - wineWow64Packages.waylandFull: Wine 11 with the Wayland driver and 32+64-bit.
 # - lutris: has a maintained EVE Frontier installer (slug eve-frontier, wine
 #   runner; installs msdelta, arial, tahoma, vcrun2017 into a win64 prefix and
 #   downloads the CCP launcher). Lutris manages its own wine-ge runners.
@@ -14,7 +14,7 @@
     pkgs.proton-ge-bin.steamcompattool;
 
   home.packages = with pkgs; [
-    wineWowPackages.waylandFull
+    wineWow64Packages.waylandFull
     winetricks
     lutris
     umu-launcher
