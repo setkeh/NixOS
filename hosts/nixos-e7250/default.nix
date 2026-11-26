@@ -12,6 +12,7 @@
     ../../common/cleanup.nix
     ../../common/pki
     ../../common/rebuild.nix
+    ../../common/nix-cache.nix
     ../../common/firewall.nix
   ];
 
