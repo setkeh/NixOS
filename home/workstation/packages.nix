@@ -68,7 +68,6 @@
     pkgs.sox
     pkgs.glabels-qt
     pkgs.cura-appimage
-    pkgs.lycheeslicer
     pkgs.gnome-software
     pkgs.pcmanfm
     pkgs.kicad

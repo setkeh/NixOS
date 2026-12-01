@@ -57,6 +57,9 @@
     ./steam
     ./wine
 
+    /* Resin printing: PrusaSlicer presets + .sl1 -> .pwmx watch folder */
+    ./resin-printing
+
     /* ComfyUI (desktop-style launcher) */
     ./comfyui-desktop
 
@@ -112,7 +115,6 @@
   xdg.mimeApps = {
   enable = true;
     defaultApplications = {
-    # your existing lycheeslicer entries stay as they are
     "text/html"              = "vivaldi-stable.desktop";
     "x-scheme-handler/http"  = "vivaldi-stable.desktop";
     "x-scheme-handler/https" = "vivaldi-stable.desktop";
