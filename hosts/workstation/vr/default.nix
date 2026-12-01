@@ -10,7 +10,12 @@
    (26.6.2): set them in the WiVRn app on the headset. The server picks VA-API on
    this AMD card and the best codec both sides support by itself. */
 {
-  imports = [ ./wayvr-physical-keyboard.nix ];
+  /* Physical keyboard/mouse passthrough is off: its patch is against WayVR 26.7.1
+     and doesn't apply to 26.8.0, which reworked input focus (KeyboardFocus became
+     InputFocus) and the window hit-testing the mouse code uses. Re-enable once the
+     patch is ported. ~/.config/wayvr/conf.d/physical-keyboard.json5 can stay:
+     stock WayVR ignores unknown config keys. */
+  # imports = [ ./wayvr-physical-keyboard.nix ];
 
   services.wivrn = {
     enable = true;
