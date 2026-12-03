@@ -82,5 +82,6 @@
     pkgs.yazi
     pkgs.digikam
     pkgs.blender
+    pkgs.openaudible
   ];
 }

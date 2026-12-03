@@ -81,8 +81,10 @@
       bond0 = {
         interfaces = [ "enp65s0" "enp69s0" ];
         driverOptions = {
-          mode = "balance-alb";
-          miimon = "100";            /* link-health poll, milliseconds */
+          mode = "802.3ad";
+          miimon = "100";
+          lacp_rate = "fast";
+          xmit_hash_policy = "layer3+4";
         };
       };
       bond-stor = {
@@ -99,6 +101,7 @@
     interfaces = {
       bond0 = {
         useDHCP = true;
+        macAddress = "9c:6b:00:52:bf:5d";
       };
       enp65s0 = {
         useDHCP = false;
