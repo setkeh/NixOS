@@ -225,6 +225,13 @@
 
   hardware.openrazer.enable = true;
 
+  /* BlackWidow V4 X reactive lighting (razer-effects flake input). Gives setkeh
+     read-only access to that keyboard's input nodes and runs as a user service. */
+  services.razer-reactive = {
+    enable = true;
+    user = "setkeh";
+  };
+
   /* These packages to make yubikey work */
   environment.systemPackages = with pkgs; [
     yubikey-manager

@@ -39,6 +39,11 @@
     claude-desktop.url = "github:aaddrick/claude-desktop-debian";
     claude-code.url = "github:sadjow/claude-code-nix";
     lan-mouse.url = "github:feschber/lan-mouse";
+
+    /* Workstation: custom Razer keyboard effects. Lives on Forgejo, push-mirrored
+       to GitHub so it can be fetched without SSH keys. */
+    razer-effects.url = "github:setkeh/RazerEffects";
+    razer-effects.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { 
@@ -111,6 +116,7 @@
           })
 
           sops-nix.nixosModules.sops
+          inputs.razer-effects.nixosModules.default
 
           ({ config, ...}: {
             sops = {

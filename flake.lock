@@ -770,6 +770,26 @@
         "type": "github"
       }
     },
+    "razer-effects": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796452528,
+        "narHash": "sha256-g6/rqEqBGvSsNlmXdom/LvYejqwP1vhLeDEcSDZ43KI=",
+        "owner": "setkeh",
+        "repo": "RazerEffects",
+        "rev": "b1945ba21f7ca299f6842492f0f2d8e49ab851c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "setkeh",
+        "repo": "RazerEffects",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "claude-code": "claude-code",
@@ -784,6 +804,7 @@
         "nixpkgs": "nixpkgs_8",
         "nixpkgs-channel": "nixpkgs-channel",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "razer-effects": "razer-effects",
         "sops-nix": "sops-nix",
         "vscode-server": "vscode-server"
       }
