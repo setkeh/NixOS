@@ -806,6 +806,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "razer-effects": "razer-effects",
         "sops-nix": "sops-nix",
+        "tidemail": "tidemail",
         "vscode-server": "vscode-server"
       }
     },
@@ -893,6 +894,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tidemail": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796576913,
+        "narHash": "sha256-FTPETDdvSnVqYMKDG3rUzi7Z/khKbvTeOluPUmjfwno=",
+        "owner": "allisonhere",
+        "repo": "tidemail",
+        "rev": "1a3101f0a360ea02e1aee886bf8d66b8f5b9ac18",
+        "type": "github"
+      },
+      "original": {
+        "owner": "allisonhere",
+        "repo": "tidemail",
         "type": "github"
       }
     },

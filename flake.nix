@@ -44,6 +44,10 @@
        to GitHub so it can be fetched without SSH keys. */
     razer-effects.url = "github:setkeh/RazerEffects";
     razer-effects.inputs.nixpkgs.follows = "nixpkgs";
+
+    /* TideMail terminal mail client (workstation + laptop, see common/applications/tidemail) */
+    tidemail.url = "github:allisonhere/tidemail";
+    tidemail.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { 
@@ -107,6 +111,9 @@
 
                 /* herdr from nixos-unstable (see etc/overlays/herdr.nix) */
                 (import ./etc/overlays/herdr.nix inputs.nixpkgs-unstable)
+
+                /* TideMail (see common/applications/tidemail) */
+                inputs.tidemail.overlays.default
               ];
               config = {
                 allowUnfree = true;
@@ -232,6 +239,9 @@
 
                 /* herdr from nixos-unstable (see etc/overlays/herdr.nix) */
                 (import ./etc/overlays/herdr.nix inputs.nixpkgs-unstable)
+
+                /* TideMail (see common/applications/tidemail) */
+                inputs.tidemail.overlays.default
               ];
               config = {
                 allowUnfree = true;

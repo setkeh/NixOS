@@ -71,6 +71,9 @@
 
     /* Obsidian */
     ../../common/obsidian
+
+    /* TideMail (terminal mail client) */
+    ../../common/applications/tidemail
   ];
 
   xdg.configFile={

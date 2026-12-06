@@ -34,6 +34,9 @@
 
     /* Obsidian */
     ../../common/obsidian
+
+    /* TideMail (terminal mail client) */
+    ../../common/applications/tidemail
   ];
 
   # Enable X Compositing
