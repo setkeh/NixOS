@@ -141,6 +141,11 @@
 ;;(erc-tls :server "irc.oftc.net" :port 6697 :nick "setkeh")
 
 
+;; ghostel comes from extraPackages (see default.nix), not packages.el, so Doom
+;; never generates or loads its autoloads: without this, `ghostel' is void until
+;; something requires it (SPC o t failed with "function definition is void").
+(load "ghostel-autoloads" nil t)
+
 ;; Evil in ghostel terminals. claude-code-ide sets ESC in its buffers to switch
 ;; to normal state (claude-code-ide-ghostel-evil-escape), so ESC then SPC w
 ;; changes pane; C-c C-r toggles sending ESC to Claude instead.
