@@ -40,17 +40,29 @@
         pkgs.xdg-desktop-portal-gtk # Highly recommended fallback for GTK/Wayland environments
       ];
 
-      config.niri = {
-        # 1. Stop GNOME from taking over generic actions like "Open With"
-        default = [ "kde" "gtk" ];
-    
-        # 2. Keep your preferred file picker rule
-        "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+      config = let
+        niriPortals = {
+          # 1. Stop GNOME from taking over generic actions like "Open With"
+          default = [ "kde" "gtk" ];
 
-        # 3. Screen and window capture (OBS, browsers, Discord). niri implements the Mutter
-        #    screencast API that only the GNOME portal speaks; kde and gtk can't capture here.
-        "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
-        "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+          # 2. Keep your preferred file picker rule
+          "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+
+          # 3. Screen and window capture (OBS, browsers, Discord). niri implements the Mutter
+          #    screencast API that only the GNOME portal speaks; kde and gtk can't capture here.
+          "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+          "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+        };
+      in {
+        niri = niriPortals;
+        # Also the fallback (portals.conf): if something D-Bus-activates the portal at login
+        # before niri has exported XDG_CURRENT_DESKTOP, it only reads this file, picks no
+        # ScreenCast backend, and OBS can't capture until the portal is restarted.
+        common = niriPortals;
       };
     };
+
+    # lan-mouse talks to the input-capture portal; started alongside niri it activated
+    # the portal before niri exported its environment (see the portal config above).
+    systemd.user.services.lan-mouse.Unit.After = [ "niri.service" ];
 }
