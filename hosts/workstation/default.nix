@@ -329,7 +329,10 @@
       enable = true;
       enableVirtualCamera = true;
       /* NDI in and out (DistroAV, formerly obs-ndi); pulls in the unfree NDI 6 runtime. */
-      plugins = [ pkgs.obs-studio-plugins.distroav ];
+      plugins = [
+        pkgs.obs-studio-plugins.distroav
+        pkgs.obs-studio-plugins.obs-backgroundremoval
+      ];
     };
   };
 
