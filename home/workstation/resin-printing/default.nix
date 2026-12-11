@@ -14,6 +14,7 @@ let
   prints = "${config.home.homeDirectory}/Prints";
 
   printerName = "Anycubic Photon Mono X";
+  monoXCondition = "printer_notes=~/.*PRINTER_MODEL_PHOTON_MONO_X.*/";
   printName = "Universal 0.05 - Medium Supports";
   defaultMaterial = "eSun Hard-Tough Baseline 0.05";
 
@@ -40,13 +41,27 @@ let
 
   print = readPreset ./profiles/sla_print/${printName}.ini;
 
+  # Finer support tips for small detailed parts: the Medium preset with smaller, shallower
+  # heads and fewer support points. Pillars, pad and hollowing are Medium's (hollowing
+  # stays off; it's enabled per object). Only offered for the Mono X.
+  detailPrintName = "Universal 0.05 - Detail Supports";
+  detailOverrides = {
+    support_head_front_diameter = "0.35";
+    support_head_penetration = "0.2";
+    support_head_width = "2";
+    support_points_density_relative = "75";
+  };
+  detailPrint = print // detailOverrides // {
+    compatible_printers_condition = monoXCondition;
+  };
+
   # One resin profile. Exposures in seconds. `notes` are extra UVtools keywords
   # (e.g. "LiftHeight_6"), which override the printer's.
   mkMaterial = { name, vendor, type ? "Tough", exposure, bottomExposure, bottomLayers, layerHeight ? 0.05, notes ? [ ] }: {
     inherit name;
     value = {
       compatible_printers = "";
-      compatible_printers_condition = "printer_notes=~/.*PRINTER_MODEL_PHOTON_MONO_X.*/";
+      compatible_printers_condition = monoXCondition;
       compatible_prints = "";
       compatible_prints_condition = "layer_height == ${fmt layerHeight}";
       exposure_time = exposure;
@@ -142,6 +157,7 @@ in
   xdg.configFile = {
     "PrusaSlicer/printer/${printerName}.ini".text = renderPreset printer;
     "PrusaSlicer/sla_print/${printName}.ini".text = renderPreset print;
+    "PrusaSlicer/sla_print/${detailPrintName}.ini".text = renderPreset detailPrint;
   } // lib.mapAttrs' (name: value: {
     name = "PrusaSlicer/sla_material/${name}.ini";
     value.text = renderPreset value;
@@ -160,6 +176,7 @@ in
       };
       keywords = [ "FILEFORMAT_PWMX" "FILEVERSION_516" "PRINTER_VENDOR_ANYCUBIC" "PRINTER_MODEL_PHOTON_MONO_X" "LiftHeight_8" "BottomLiftHeight_8" ];
       notes = lib.splitString "\\n" printer.printer_notes;
+      changedKeys = lib.attrNames detailOverrides ++ [ "compatible_printers_condition" ];
     in
     lib.mapAttrsToList (k: v: {
       assertion = (printer.${k} or null) == v;
@@ -174,6 +191,35 @@ in
         message = "resin-printing: vendored presets must be standalone (no inherits)"; }
       { assertion = print.layer_height == "0.05";
         message = "resin-printing: print preset layer_height is ${print.layer_height}, expected 0.05"; }
+    ]
+    # Detail preset: Medium's values for the four support-head keys (so a vendored change
+    # shows up here first), the overrides as written, and every other key still Medium's.
+    ++ lib.mapAttrsToList (k: v: {
+      assertion = print.${k} == v;
+      message = "resin-printing: Medium preset ${k} is ${print.${k}}, expected ${v} (Detail is derived from it)";
+    }) {
+      support_head_front_diameter = "0.8";
+      support_head_penetration = "0.4";
+      support_head_width = "3";
+      support_points_density_relative = "100";
+    }
+    ++ lib.mapAttrsToList (k: v: {
+      assertion = detailPrint.${k} == v;
+      message = "resin-printing: Detail preset ${k} is ${detailPrint.${k}}, expected ${v}";
+    }) {
+      support_head_front_diameter = "0.35";
+      support_head_penetration = "0.2";
+      support_head_width = "2";
+      support_points_density_relative = "75";
+      layer_height = "0.05";
+      hollowing_enable = "0";
+      compatible_printers_condition = monoXCondition;
+    }
+    ++ [
+      { assertion = !(detailPrint ? inherits)
+          && lib.attrNames detailPrint == lib.attrNames print
+          && removeAttrs detailPrint changedKeys == removeAttrs print changedKeys;
+        message = "resin-printing: Detail preset differs from Medium beyond its overrides"; }
     ];
 
   systemd.user.tmpfiles.rules = map (d: "d ${prints}/${d} 0755 - - -") [ "inbox" "ready" "done" "failed" ];
