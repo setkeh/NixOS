@@ -117,6 +117,57 @@ let
       };
     };
 
+    # Qwen4 MoE: 35B total, 3B active, vision, native 1M context. 40 layers, but only the 10
+    # sparse-attention layers keep a KV cache (2 KV heads x 256), so 128k at q8 is ~1.7 GiB; the
+    # weights are what fill the card. Each quant is two files: file 1 is the model (19.1 GiB:
+    # 16.8 experts, 2.3 the rest, with the MTP layer built in) and file 2 is only the per-layer
+    # n-gram table ("engram", 11.5 GB), which stays on disk and is read on demand.
+    "qwen4-35b" = {
+      repo = "unsloth/Qwen4-35B-A3B-GGUF";
+      revision = "3260a77d6f04ad2a5b227b1915b6a1d148140fad";
+      dir = "UD-IQ4_XS";
+      shards = [
+        {
+          file = "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf";
+          hash = "sha256-msHW0gdlavRXVx96zQaJbwrxpxxAzRTqHJnSwdK9GDI=";
+        }
+        {
+          file = "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf";
+          hash = "sha256-QZuThW55pvIzgWDZjTtrdQQsV3hq+SwwEEBbe4CNxLQ=";
+        }
+      ];
+      mmproj = {
+        file = "mmproj-BF16.gguf";
+        hash = "sha256-2zzO9ydJMnK9M4yoej4YbKr1/kQhGN4cVh9+B6wVpw4=";
+      };
+      settings = {
+        ctx-size = 131072;
+        n-gpu-layers = 99;
+        # Experts of this many layers stay in system RAM (~0.41 GiB each). All on the GPU is
+        # ~23 GiB with the KV cache and buffers, more than the card has beside the desktop.
+        n-cpu-moe = 8;
+        flash-attn = true;
+        cache-type-k = "q8_0";
+        cache-type-v = "q8_0";
+        # Engram on the SSD: mmap the files, read n-gram table rows from disk on demand
+        # instead of keeping the 11.5 GB resident, and never put the table in VRAM.
+        load-mode = "mmap";
+        lazy-mode = "on";
+        override-tensor = "per_layer_token_embd=CPU";
+        # Speculative decoding with the MTP layer built into the quant. Unsloth's numbers: draft
+        # tokens 2 and 3 are where the updated (Dec 7) MTP gains, so draft at least 2.
+        spec-type = "draft-mtp";
+        spec-draft-n-max = 2;
+        # Same VRAM margin rule as the 27B: the projector stays on the CPU.
+        no-mmproj-offload = true;
+        # Model card, thinking mode (the default); requests can still override them.
+        temp = 1.0;
+        top-p = 0.95;
+        top-k = 20;
+        min-p = 0.0;
+      };
+    };
+
     # Gemma 4 MoE: 26B total, 4B active, 15.8 GiB of weights. Sliding-window attention on most
     # layers keeps the KV cache small, so it stays at the default f16 and flash-attn is left on
     # auto (Gemma's wide global-layer heads are not a given on the ROCm flash-attn path).
