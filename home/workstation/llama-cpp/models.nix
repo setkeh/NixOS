@@ -143,9 +143,11 @@ let
       settings = {
         ctx-size = 131072;
         n-gpu-layers = 99;
-        # Experts of this many layers stay in system RAM (~0.41 GiB each). All on the GPU is
-        # ~23 GiB with the KV cache and buffers, more than the card has beside the desktop.
-        n-cpu-moe = 8;
+        # Experts of this many layers stay in system RAM (~0.41 GiB each). Measured 2026-12-14
+        # on 1.1.1: at 8, llama-server held 19.8 GiB of VRAM (weights + 128k q8 KV + ~2.3 GiB of
+        # compute buffers, MTP draft context and per-slot state) and the card hit 23.4 of 24 GiB
+        # beside a 5 GiB desktop. 14 targets ~17.3 GiB, leaving niri ~1.5 GiB with that desktop.
+        n-cpu-moe = 14;
         flash-attn = true;
         cache-type-k = "q8_0";
         cache-type-v = "q8_0";
