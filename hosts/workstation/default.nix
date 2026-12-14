@@ -101,7 +101,9 @@
     interfaces = {
       bond0 = {
         useDHCP = true;
-        macAddress = "9c:6b:00:52:bf:5d";
+        /* enp65s0's permanent MAC, the one the DHCP lease for this host is tied to.
+           Without a pin the bond takes whichever member enslaves first. */
+        macAddress = "9c:6b:00:52:bf:5c";
       };
       enp65s0 = {
         useDHCP = false;
