@@ -97,8 +97,8 @@
                 /* ComfyUI ROCm build (see etc/overlays/comfyui.nix) */
                 (import ./etc/overlays/comfyui.nix inputs.comfyui-nix)
 
-                /* umu-launcher from nixos-unstable, lutris 0.5.23 (see etc/overlays/gaming.nix) */
-                (import ./etc/overlays/gaming.nix inputs.nixpkgs-unstable)
+                /* umu-launcher 1.4.4 and lutris 0.5.23 on 26.05 (see etc/overlays/gaming.nix) */
+                (import ./etc/overlays/gaming.nix)
 
                 /* OpenRazer from nixos-unstable (see etc/overlays/openrazer.nix) */
                 (import ./etc/overlays/openrazer.nix inputs.nixpkgs-unstable)
