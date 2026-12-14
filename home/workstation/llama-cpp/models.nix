@@ -144,9 +144,10 @@ let
         ctx-size = 131072;
         n-gpu-layers = 99;
         # Experts of this many layers stay in system RAM (~0.41 GiB each). Measured 2026-12-14
-        # on 1.1.1: at 8, llama-server held 19.8 GiB of VRAM (weights + 128k q8 KV + ~2.3 GiB of
-        # compute buffers, MTP draft context and per-slot state) and the card hit 23.4 of 24 GiB
-        # beside a 5 GiB desktop. 14 targets ~17.3 GiB, leaving niri ~1.5 GiB with that desktop.
+        # on 1.1.1: at 8, llama-server held 19.8 GiB of VRAM. At 14 it holds 17.6 GiB loaded and
+        # 18.2 GiB after a 31k-token prompt (13.4 weights, 1.7 KV, 0.3 recurrent state, ~1 compute,
+        # ~0.8 MTP draft context, the rest ROCm overhead): ~21 GiB on the card beside a 3 GiB
+        # desktop. Each step down adds ~0.41 GiB; keep the desktop in mind before lowering it.
         n-cpu-moe = 14;
         flash-attn = true;
         cache-type-k = "q8_0";
@@ -157,7 +158,9 @@ let
         lazy-mode = "on";
         override-tensor = "per_layer_token_embd=CPU";
         # Speculative decoding with the MTP layer built into the quant. Unsloth's numbers: draft
-        # tokens 2 and 3 are where the updated (Dec 7) MTP gains, so draft at least 2.
+        # tokens 2 and 3 are where the updated (Dec 7) MTP gains, so draft at least 2. Measured
+        # here: 512-token generation 85.7 tok/s with it vs 64.5 without (57% of drafts accepted),
+        # for ~1.9 GiB more VRAM.
         spec-type = "draft-mtp";
         spec-draft-n-max = 2;
         # Same VRAM margin rule as the 27B: the projector stays on the CPU.

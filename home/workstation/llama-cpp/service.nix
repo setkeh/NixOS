@@ -13,6 +13,10 @@ in {
     systemd.user.services.llama-cpp = {
         Unit = {
             Description = "Llama-cpp service";
+            # The router reads models.ini once at startup and keeps launching models with what
+            # it read, so a switch that only changes models.ini must restart it (found when a
+            # raised n-cpu-moe was still loaded with the old value).
+            X-Restart-Triggers = [ config.xdg.configFile."llama-cpp/models.ini".source ];
         };
         Service = {
             ExecStart = "${pkgs.lib.getExe' llamaPackage "llama-server"} --port ${port} --host ${host} --models-max ${models-max} --models-preset ${models-preset}";
