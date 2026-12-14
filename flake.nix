@@ -45,10 +45,8 @@
     razer-effects.url = "github:setkeh/RazerEffects";
     razer-effects.inputs.nixpkgs.follows = "nixpkgs";
 
-    /* TideMail terminal mail client (workstation + laptop, see common/applications/tidemail).
-       Pinned to an unreleased main commit for #205/#206/#209 (after v1.11.0). Once a release
-       includes them, switch to the tag, e.g. "github:allisonhere/tidemail/v1.11.1". */
-    tidemail.url = "github:allisonhere/tidemail/bfb4423081bd7561b5b20a9c4cbc56f97092a135";
+    /* TideMail terminal mail client (workstation + laptop, see common/applications/tidemail). */
+    tidemail.url = "github:allisonhere/tidemail/v1.12.0";
     tidemail.inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -99,7 +97,7 @@
                 /* ComfyUI ROCm build (see etc/overlays/comfyui.nix) */
                 (import ./etc/overlays/comfyui.nix inputs.comfyui-nix)
 
-                /* umu-launcher from nixos-unstable (see etc/overlays/gaming.nix) */
+                /* umu-launcher and lutris-unwrapped from nixos-unstable (see etc/overlays/gaming.nix) */
                 (import ./etc/overlays/gaming.nix inputs.nixpkgs-unstable)
 
                 /* OpenRazer from nixos-unstable (see etc/overlays/openrazer.nix) */

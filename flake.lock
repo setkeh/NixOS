@@ -904,17 +904,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796660467,
-        "narHash": "sha256-M9jNoy5BhHJrF3HWX1vuO3zM+I5v7ZIbH+Y64ukk8uM=",
+        "lastModified": 1796687019,
+        "narHash": "sha256-ceNpkpTez+HUvBfVp+FBnoIUReg53Kyijqa5wKW3w18=",
         "owner": "allisonhere",
         "repo": "tidemail",
-        "rev": "bfb4423081bd7561b5b20a9c4cbc56f97092a135",
+        "rev": "7e7c3bc777ee4f1c990866132d647511d335e5b9",
         "type": "github"
       },
       "original": {
         "owner": "allisonhere",
+        "ref": "v1.12.0",
         "repo": "tidemail",
-        "rev": "bfb4423081bd7561b5b20a9c4cbc56f97092a135",
         "type": "github"
       }
     },
